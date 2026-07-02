@@ -209,7 +209,7 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
   0%, 100% { transform: translateY(0) rotate(-8deg); }
   50% { transform: translateY(-8px) rotate(8deg); }
 }
-#welcome-avatar { image-rendering: pixelated; }
+#welcome-avatar { }
 
 /* ---------- Inputs ---------- */
 .input-cute {
@@ -230,7 +230,7 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 .creator-preview {
   display: flex; flex-direction: column; align-items: center; gap: 12px;
 }
-#creator-canvas { image-rendering: pixelated; background: var(--sky-soft); border-radius: 14px; }
+#creator-canvas { background: var(--sky-soft); border-radius: 14px; }
 .creator-options { max-height: 460px; overflow-y: auto; }
 .creator-footer { text-align: center; margin-top: 16px; }
 
@@ -258,7 +258,7 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 .home-layout { display: grid; grid-template-columns: 1fr 300px; gap: 16px; }
 .room-wrap { position: relative; padding: 10px; display: flex; justify-content: center; }
 #room-canvas {
-  image-rendering: pixelated; border-radius: 12px;
+  border-radius: 12px;
   max-width: 100%; height: auto;
 }
 .room-greeting {
@@ -324,7 +324,7 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 /* ---------- Lección ---------- */
 .lesson-layout { display: grid; grid-template-columns: 300px 1fr; gap: 16px; }
 .lesson-demo-card { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-#demo-canvas { image-rendering: pixelated; background: var(--sky-soft); border-radius: 14px; }
+#demo-canvas { background: var(--sky-soft); border-radius: 14px; width: 100%; }
 .lesson-meaning { font-size: 17px; font-weight: 800; color: var(--pink-deep); margin-bottom: 6px; }
 .lesson-context { color: var(--ink-soft); margin-bottom: 12px; font-weight: 600; }
 .lesson-info-card h4 { color: var(--lavender); margin-bottom: 6px; }
@@ -357,7 +357,7 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 }
 .practice-controls { display: flex; gap: 10px; flex-wrap: wrap; }
 .practice-side-card { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-#practice-demo-canvas { image-rendering: pixelated; background: var(--sky-soft); border-radius: 12px; }
+#practice-demo-canvas { background: var(--sky-soft); border-radius: 12px; width: 100%; }
 .practice-sign-name { font-family: var(--font-pixel); font-size: 11px; color: var(--pink-deep); text-align: center; }
 .practice-feedback { font-weight: 700; font-size: 13px; text-align: center; color: var(--ink-soft); }
 
@@ -409,7 +409,7 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 /* ---------- Armario ---------- */
 .wardrobe-layout { display: grid; grid-template-columns: 240px 1fr; gap: 16px; }
 .wardrobe-preview { display: flex; flex-direction: column; align-items: center; }
-#wardrobe-canvas { image-rendering: pixelated; background: var(--sky-soft); border-radius: 14px; }
+#wardrobe-canvas { background: var(--sky-soft); border-radius: 14px; }
 .wardrobe-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .wardrobe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
 .ward-item {

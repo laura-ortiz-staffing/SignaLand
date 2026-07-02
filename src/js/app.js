@@ -466,17 +466,12 @@
     if (demoAnimId) cancelAnimationFrame(demoAnimId);
     const st = S.get();
     const sign = currentSign;
+    const skin = AK.SKINS[st.avatar.skin] || AK.SKINS[1];
     const start = performance.now();
     const reduce = st.settings.reduceMotion;
     function frame(now) {
-      const t = reduce ? 0.25 : ((now - start) / 2000) % 1;
-      const ctx = canvas.getContext('2d');
-      ctx.imageSmoothingEnabled = false;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const size = Math.min(canvas.width, canvas.height * 24 / 30);
-      AK.drawAvatarInto(ctx, (canvas.width - size) / 2, (canvas.height - size * 30 / 24) / 2, size, st.avatar, {
-        sign, t, expression: signExpression(sign)
-      });
+      const t = reduce ? 0.25 : ((now - start) / 2400) % 1;
+      SignDemo.render(canvas, sign, t, skin);
       demoAnimId = requestAnimationFrame(frame);
     }
     frame(performance.now()); // primer frame síncrono: el canvas nunca queda vacío
@@ -565,15 +560,12 @@
     if (demoAnimId) cancelAnimationFrame(demoAnimId);
     const st = S.get();
     const sign = currentSign;
+    const skin = AK.SKINS[st.avatar.skin] || AK.SKINS[1];
     const start = performance.now();
     function frame(now) {
       if (currentScreen !== 'practice') return;
-      const t = st.settings.reduceMotion ? 0.25 : ((now - start) / 2000) % 1;
-      const ctx = canvas.getContext('2d');
-      ctx.imageSmoothingEnabled = false;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const size = Math.min(canvas.width, canvas.height * 24 / 30);
-      AK.drawAvatarInto(ctx, (canvas.width - size) / 2, (canvas.height - size * 30 / 24) / 2, size, st.avatar, { sign, t });
+      const t = st.settings.reduceMotion ? 0.25 : ((now - start) / 2400) % 1;
+      SignDemo.render(canvas, sign, t, skin);
       demoAnimId = requestAnimationFrame(frame);
     }
     frame(performance.now());
@@ -791,10 +783,9 @@
       box.innerHTML = '';
       const card = el('div', 'card card-center');
       card.appendChild(el('h3', 'title-pixel-sm', `Ronda ${round + 1} / ${rounds}`));
-      card.appendChild(el('p', '', '¿Qué seña está haciendo tu avatar? 🤔'));
+      card.appendChild(el('p', '', '¿Qué seña es esta? 🤔'));
       const canvas = el('canvas');
-      canvas.width = 220; canvas.height = 275;
-      canvas.style.imageRendering = 'pixelated';
+      canvas.width = 300; canvas.height = 240;
       canvas.style.background = 'var(--sky-soft)';
       canvas.style.borderRadius = '14px';
       card.appendChild(canvas);
@@ -824,15 +815,12 @@
 
       // Animar la seña en el canvas
       const st = S.get();
+      const skin = AK.SKINS[st.avatar.skin] || AK.SKINS[1];
       const start = performance.now();
       function frame(now) {
         if (currentScreen !== 'evals' || !canvas.isConnected) return;
-        const t = st.settings.reduceMotion ? 0.25 : ((now - start) / 2000) % 1;
-        const ctx = canvas.getContext('2d');
-        ctx.imageSmoothingEnabled = false;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        const size = Math.min(canvas.width, canvas.height * 24 / 30);
-        AK.drawAvatarInto(ctx, (canvas.width - size) / 2, (canvas.height - size * 30 / 24) / 2, size, st.avatar, { sign, t });
+        const t = st.settings.reduceMotion ? 0.25 : ((now - start) / 2400) % 1;
+        SignDemo.render(canvas, sign, t, skin);
         requestAnimationFrame(frame);
       }
       frame(performance.now());
@@ -1152,6 +1140,36 @@
 
     const disc = pack().disclaimer;
     if (disc) box.appendChild(el('p', 'tiny-note', '⚠️ ' + disc));
+
+    // Editar nombres del perfil
+    const nameBox = el('div', 'setting-row');
+    nameBox.style.flexWrap = 'wrap';
+    nameBox.appendChild(el('div', '', `<div class="setting-label">Tu perfil ✏️</div><div class="setting-sub">Cambia tu nombre o el de tu avatar cuando quieras.</div>`));
+    const nameInputs = el('div', '');
+    nameInputs.style.cssText = 'display:flex; flex-direction:column; gap:8px; flex:1; min-width:200px;';
+    const inName = el('input', 'input-cute');
+    inName.value = st.profile ? st.profile.name : '';
+    inName.placeholder = 'Tu nombre';
+    inName.maxLength = 20;
+    const inAvatar = el('input', 'input-cute');
+    inAvatar.value = st.profile ? st.profile.avatarName : '';
+    inAvatar.placeholder = 'Nombre de tu avatar';
+    inAvatar.maxLength = 20;
+    const saveNames = el('button', 'btn btn-ghost', '💾 Guardar nombres');
+    saveNames.addEventListener('click', () => {
+      const n = inName.value.trim(), a = inAvatar.value.trim();
+      if (!n) { toast('✏️ Tu nombre no puede quedar vacío'); return; }
+      st.profile.name = n;
+      st.profile.avatarName = a || n;
+      S.save();
+      updateHUD();
+      toast('💖 Nombres actualizados');
+    });
+    nameInputs.appendChild(inName);
+    nameInputs.appendChild(inAvatar);
+    nameInputs.appendChild(saveNames);
+    nameBox.appendChild(nameInputs);
+    box.appendChild(nameBox);
 
     // Editar avatar y reinicio
     const editRow = el('div', 'setting-row', `<div><div class="setting-label">Editar avatar 🎨</div><div class="setting-sub">Vuelve al creador de personaje.</div></div>`);
