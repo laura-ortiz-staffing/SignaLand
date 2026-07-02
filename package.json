@@ -1,0 +1,43 @@
+{
+  "name": "senalandia",
+  "productName": "SeñaLandia",
+  "version": "0.1.0",
+  "description": "App de escritorio cute y gamificada para aprender Lengua de Señas Colombiana (LSC), extensible a otras lenguas de señas.",
+  "main": "main.js",
+  "license": "MIT",
+  "author": "Comunidad SeñaLandia",
+  "keywords": [
+    "lsc",
+    "sign-language",
+    "lengua-de-senas",
+    "education",
+    "gamification",
+    "electron",
+    "accessibility"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0"
+  },
+  "build": {
+    "appId": "org.opensource.senalandia",
+    "productName": "SeñaLandia",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*"
+    ],
+    "win": {
+      "target": "portable"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SeñaLandia ✿ Aprende LSC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-theme="light">
+
+  <!-- Estrellitas decorativas de fondo -->
+  <div id="stars-bg" aria-hidden="true"></div>
+
+  <!-- HUD superior (visible después de crear el perfil) -->
+  <header id="hud" class="hud hidden">
+    <button class="hud-avatar" id="hud-avatar-btn" title="Tu perfil" aria-label="Abrir perfil">
+      <canvas id="hud-avatar" width="48" height="60"></canvas>
+    </button>
+    <div class="hud-center">
+      <div class="hud-name-row">
+        <span id="hud-name" class="hud-name">✧</span>
+        <span id="hud-level" class="chip chip-level">Nv. 1</span>
+      </div>
+      <div class="xp-bar" title="Experiencia">
+        <div id="hud-xp-fill" class="xp-fill"></div>
+        <span id="hud-xp-text" class="xp-text">0 / 80 XP</span>
+      </div>
+    </div>
+    <div class="hud-right">
+      <span class="chip chip-coins" title="Monedas lunares">🪙 <b id="hud-coins">0</b></span>
+      <span class="chip chip-streak" title="Racha diaria">🔥 <b id="hud-streak">0</b></span>
+      <button class="icon-btn" id="hud-home-btn" title="Ir a tu habitación" aria-label="Inicio">🏠</button>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- 1. Bienvenida -->
+    <section id="screen-welcome" class="screen active">
+      <div class="welcome-card">
+        <div class="welcome-moon" aria-hidden="true">🌙</div>
+        <h1 class="title-pixel">SeñaLandia</h1>
+        <p class="subtitle">Tu aventura mágica para aprender<br><b>Lengua de Señas Colombiana</b> ✨</p>
+        <canvas id="welcome-avatar" width="160" height="200" aria-hidden="true"></canvas>
+        <button class="btn btn-primary btn-big" id="btn-start">✧ Comenzar aventura ✧</button>
+        <button class="btn btn-ghost hidden" id="btn-continue">Continuar mi partida 💾</button>
+        <p class="tiny-note">Proyecto open source hecho con 💗 · extensible a otras lenguas de señas</p>
+      </div>
+    </section>
+
+    <!-- 2. Creación de perfil -->
+    <section id="screen-profile" class="screen">
+      <div class="card card-center">
+        <h2 class="title-pixel-sm">✦ ¡Hola, aventurera/o! ✦</h2>
+        <p>¿Cómo te llamas?</p>
+        <input type="text" id="input-name" class="input-cute" maxlength="20" placeholder="Tu nombre..." autocomplete="off">
+        <p>¿Y cómo se llamará tu personaje?</p>
+        <input type="text" id="input-avatar-name" class="input-cute" maxlength="20" placeholder="Nombre de tu avatar..." autocomplete="off">
+        <button class="btn btn-primary" id="btn-to-creator">Crear mi avatar →</button>
+      </div>
+    </section>
+
+    <!-- 3. Creador de avatar -->
+    <section id="screen-creator" class="screen">
+      <div class="creator-layout">
+        <div class="creator-preview card">
+          <h3 class="title-pixel-sm" id="creator-title">✧ Tu avatar ✧</h3>
+          <canvas id="creator-canvas" width="220" height="275"></canvas>
+          <button class="btn btn-ghost" id="btn-randomize">🎲 Sorpréndeme</button>
+        </div>
+        <div class="creator-options card" id="creator-options">
+          <!-- Opciones generadas por JS -->
+        </div>
+      </div>
+      <div class="creator-footer">
+        <button class="btn btn-primary btn-big" id="btn-creator-done">¡Lista/o! Empezar ✨</button>
+      </div>
+    </section>
+
+    <!-- 4. Habitación / pantalla principal -->
+    <section id="screen-home" class="screen">
+      <div class="home-layout">
+        <div class="room-wrap card">
+          <canvas id="room-canvas" width="560" height="360"></canvas>
+          <div class="room-greeting" id="room-greeting"></div>
+        </div>
+        <nav class="home-menu" aria-label="Menú principal">
+          <button class="menu-tile" data-goto="lessons"><span class="tile-icon">📚</span>Lecciones</button>
+          <button class="menu-tile" data-goto="evals"><span class="tile-icon">⚔️</span>Retos de Señas</button>
+          <button class="menu-tile" data-goto="daily" id="tile-daily"><span class="tile-icon">🌟</span>Reto diario</button>
+          <button class="menu-tile" data-goto="wardrobe"><span class="tile-icon">👗</span>Armario</button>
+          <button class="menu-tile" data-goto="profile-view"><span class="tile-icon">📊</span>Progreso</button>
+          <button class="menu-tile" data-goto="achievements"><span class="tile-icon">🏅</span>Logros</button>
+          <button class="menu-tile" data-goto="free-practice"><span class="tile-icon">🎈</span>Práctica libre</button>
+          <button class="menu-tile" data-goto="settings"><span class="tile-icon">⚙️</span>Ajustes</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 5. Selección de lecciones -->
+    <section id="screen-lessons" class="screen">
+      <div class="screen-header">
+        <button class="btn btn-back" data-goto="home">← Volver</button>
+        <h2 class="title-pixel-sm">📚 Mapa de lecciones</h2>
+      </div>
+      <div id="lessons-container" class="lessons-container"></div>
+    </section>
+
+    <!-- 6. Lección / demostración de seña -->
+    <section id="screen-lesson" class="screen">
+      <div class="screen-header">
+        <button class="btn btn-back" id="btn-lesson-back">← Volver</button>
+        <h2 class="title-pixel-sm" id="lesson-title">Seña</h2>
+        <span id="lesson-stars" class="lesson-stars"></span>
+      </div>
+      <div class="lesson-layout">
+        <div class="card lesson-demo-card">
+          <canvas id="demo-canvas" width="260" height="325"></canvas>
+          <button class="btn btn-ghost" id="btn-repeat-demo">🔁 Repetir demostración</button>
+        </div>
+        <div class="card lesson-info-card">
+          <p class="lesson-meaning" id="lesson-meaning"></p>
+          <p class="lesson-context" id="lesson-context"></p>
+          <h4>Paso a paso:</h4>
+          <ol id="lesson-steps" class="lesson-steps"></ol>
+          <div class="lesson-actions">
+            <button class="btn btn-primary" id="btn-practice-cam">📷 Practicar con cámara</button>
+            <button class="btn btn-secondary" id="btn-practice-visual">👀 Practicar sin cámara</button>
+            <button class="btn btn-accent" id="btn-lesson-eval">⚔️ ¡A evaluación!</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Práctica con cámara -->
+    <section id="screen-practice" class="screen">
+      <div class="screen-header">
+        <button class="btn btn-back" id="btn-practice-back">← Volver</button>
+        <h2 class="title-pixel-sm" id="practice-title">📷 Práctica</h2>
+      </div>
+      <div class="practice-layout">
+        <div class="card practice-cam-card">
+          <div class="cam-frame">
+            <video id="cam-video" autoplay playsinline muted></video>
+            <canvas id="cam-overlay"></canvas>
+            <div id="cam-countdown" class="cam-countdown hidden"></div>
+            <div id="cam-message" class="cam-message">Presiona «Empezar» cuando estés lista/o 💕</div>
+          </div>
+          <div class="practice-controls">
+            <button class="btn btn-primary" id="btn-cam-go">▶ Empezar</button>
+            <button class="btn btn-ghost" id="btn-cam-demo">🔁 Ver seña otra vez</button>
+          </div>
+        </div>
+        <div class="card practice-side-card">
+          <canvas id="practice-demo-canvas" width="180" height="225"></canvas>
+          <div id="practice-sign-name" class="practice-sign-name"></div>
+          <div id="practice-feedback" class="practice-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Evaluaciones -->
+    <section id="screen-evals" class="screen">
+      <div class="screen-header">
+        <button class="btn btn-back" data-goto="home">← Volver</button>
+        <h2 class="title-pixel-sm">⚔️ Retos de Señas</h2>
+      </div>
+      <div id="evals-container" class="evals-container"></div>
+    </section>
+
+    <!-- 9. Resultados -->
+    <section id="screen-results" class="screen">
+      <div class="card card-center results-card">
+        <div id="results-stars" class="results-stars"></div>
+        <div id="results-score" class="results-score"></div>
+        <p id="results-message" class="results-message"></p>
+        <div id="results-rewards" class="results-rewards"></div>
+        <div id="results-tips" class="results-tips"></div>
+        <div class="results-actions">
+          <button class="btn btn-secondary" id="btn-results-retry">🔁 Repetir</button>
+          <button class="btn btn-primary" id="btn-results-continue">Continuar →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Armario -->
+    <section id="screen-wardrobe" class="screen">
+      <div class="screen-header">
+        <button class="btn btn-back" data-goto="home">← Volver</button>
+        <h2 class="title-pixel-sm">👗 Armario mágico</h2>
+        <span class="chip chip-coins">🪙 <b id="wardrobe-coins">0</b></span>
+      </div>
+      <div class="wardrobe-layout">
+        <div class="card wardrobe-preview">
+          <canvas id="wardrobe-canvas" width="200" height="250"></canvas>
+        </div>
+        <div class="wardrobe-items card">
+          <div id="wardrobe-tabs" class="wardrobe-tabs"></div>
+          <div id="wardrobe-grid" class="wardrobe-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11-12. Perfil y estadísticas -->
+    <section id="screen-profile-view" class="screen">
+      <div class="screen-header">
+        <button class="btn btn-back" data-goto="home">← Volver</button>
+        <h2 class="title-pixel-sm">📊 Tu progreso</h2>
+      </div>
+      <div id="profile-container" class="profile-container"></div>
+    </section>
+
+    <!-- 13. Logros -->
+    <section id="screen-achievements" class="screen">
+      <div class="screen-header">
+        <button class="btn btn-back" data-goto="home">← Volver</button>
+        <h2 class="title-pixel-sm">🏅 Logros e insignias</h2>
+      </div>
+      <div id="achievements-container" class="badges-grid"></div>
+    </section>
+
+    <!-- 14-15. Configuración y accesibilidad -->
+    <section id="screen-settings" class="screen">
+      <div class="screen-header">
+        <button class="btn btn-back" data-goto="home">← Volver</button>
+        <h2 class="title-pixel-sm">⚙️ Ajustes y accesibilidad</h2>
+      </div>
+      <div id="settings-container" class="settings-container card"></div>
+    </section>
+
+  </main>
+
+  <!-- Modal de celebración (subida de nivel, desbloqueos) -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div id="modal-confetti" aria-hidden="true"></div>
+      <div id="modal-icon" class="modal-icon">🎉</div>
+      <h3 id="modal-title" class="title-pixel-sm">¡Nivel arriba!</h3>
+      <p id="modal-text"></p>
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-ghost hidden" id="modal-cancel">Cancelar</button>
+        <button class="btn btn-primary" id="modal-close">¡Genial! ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="js/data/lsc.js"></script>
+  <script src="js/data/asl-sample.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
